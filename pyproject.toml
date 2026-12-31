@@ -57,8 +57,8 @@ openai = [
 [project.urls]
 Homepage = "https://wordorb.ai"
 Documentation = "https://wordorb.ai/docs"
-Repository = "https://github.com/lessonoftheday/langchain-wordorb"
-"Bug Tracker" = "https://github.com/lessonoftheday/langchain-wordorb/issues"
+Repository = "https://github.com/nicoletterankin/wordorb-langchain"
+"Bug Tracker" = "https://github.com/nicoletterankin/wordorb-langchain/issues"
 
 [tool.setuptools.packages.find]
 include = ["langchain_wordorb*"]

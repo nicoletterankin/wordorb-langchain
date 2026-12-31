@@ -11,7 +11,7 @@ Plus a convenience ``WordOrbToolkit`` that bundles all four.
 
 Usage::
 
-    from langchain_wordorb import WordOrbToolkit
+    from wordorb_tools import WordOrbToolkit
 
     toolkit = WordOrbToolkit(api_key="wo_...")
     tools = toolkit.get_tools()
@@ -404,9 +404,9 @@ class WordOrbToolkit:
 
     Usage::
 
-        from langchain_wordorb import WordOrbToolkit
+        from wordorb_tools import WordOrbToolkit
 
-        toolkit = WordOrbToolkit(api_key="wo_live_abc123")
+        toolkit = WordOrbToolkit(api_key="wo_YOUR_KEY")
         tools = toolkit.get_tools()  # list of 4 BaseTool instances
 
     Parameters

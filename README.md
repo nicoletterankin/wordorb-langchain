@@ -1,22 +1,29 @@
 # langchain-wordorb
 
-LangChain tools for the [WordOrb.ai](https://wordorb.ai) vocabulary and lesson API.
+LangChain tools for the [wordorb.ai](https://wordorb.ai) vocabulary and lesson API.
 
-Provides four tools that give any LangChain agent access to 162K words,
-226K structured lessons, 21K quiz interactions, and a 30K-edge knowledge graph.
+Provides four tools that give a LangChain agent access to Word Orb's word records,
+lessons, quizzes and knowledge graph: 162,253 English word records, 45,916 assessment
+items and 30,526 graph links. Coverage varies by word and language.
 
 ## Installation
 
+We have not published this code on PyPI. If you find a package named `langchain-wordorb` there, it is not from us.
+
+Copy `wordorb_tools.py` from this repository into your project, then install what it needs:
+
 ```bash
-pip install langchain-wordorb
+pip install langchain-core httpx pydantic
 ```
+
+The agent examples below also need `langchain` and `langchain-openai`.
 
 ## Quick start
 
 ```python
-from langchain_wordorb import WordOrbToolkit
+from wordorb_tools import WordOrbToolkit
 
-toolkit = WordOrbToolkit(api_key="wo_live_abc123")
+toolkit = WordOrbToolkit(api_key="wo_YOUR_KEY")
 tools = toolkit.get_tools()
 
 # Pass tools to any LangChain agent
@@ -36,9 +43,9 @@ agent = create_openai_tools_agent(llm, tools, prompt)
 ## Individual tool usage
 
 ```python
-from langchain_wordorb import WordOrbLookupTool
+from wordorb_tools import WordOrbLookupTool
 
-lookup = WordOrbLookupTool(api_key="wo_live_abc123")
+lookup = WordOrbLookupTool(api_key="wo_YOUR_KEY")
 result = lookup.invoke({"word": "serendipity"})
 print(result)
 ```
@@ -66,7 +73,7 @@ python example_agent.py
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `api_key` | required | WordOrb API key (starts with `wo_`) |
+| `api_key` | required | Word Orb API key (starts with `wo_`) |
 | `base_url` | `https://api.wordorb.ai` | API base URL |
 | `timeout` | `30.0` | HTTP timeout in seconds |
 
@@ -74,12 +81,7 @@ python example_agent.py
 
 Sign up at [wordorb.ai/pricing](https://wordorb.ai/pricing):
 
-| Tier | Daily limit | Price |
-|------|------------|-------|
-| Free | 50 requests | $0/mo |
-| Starter | 5,000 requests | $49/mo |
-| Growth | 50,000 requests | $149/mo |
-| Enterprise | Unlimited | $499/mo |
+A key with no paid plan includes 10,000 calls per day, and no card is needed. See [wordorb.ai/pricing](https://wordorb.ai/pricing) for paid plans and current limits.
 
 ## Publishing to PyPI
 
