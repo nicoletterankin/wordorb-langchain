@@ -16,6 +16,8 @@ Copy `wordorb_tools.py` from this repository into your project, then install wha
 pip install langchain-core httpx pydantic
 ```
 
+The agent examples below also need `langchain` and `langchain-openai`.
+
 ## Quick start
 
 ```python
